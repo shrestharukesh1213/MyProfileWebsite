@@ -1,8 +1,6 @@
-import React from "react";
-
 function TerminalFrame({ path, children }) {
   return (
-    <div className="terminal-window">
+    <div className="terminal-window reveal">
       <div className="terminal-header">
         <div className="terminal-buttons">
           <span className="dot dot-close"></span>

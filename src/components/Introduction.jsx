@@ -36,18 +36,17 @@ function Introduction() {
         </div>
 
         <div className="ascii-content">
-          <p style={{ color: "#1793D1", fontWeight: "bold", margin: 0 }}>stharukesh@arch</p>
-          <p style={{ color: "#8fa1b3", margin: "2px 0 8px 0" }}>---------------</p>
-          <p style={{ margin: "3px 0" }}><span style={{ color: "#1793D1", fontWeight: "bold" }}>OS</span>: Arch Linux x86_64</p>
-          <p style={{ margin: "3px 0" }}><span style={{ color: "#1793D1", fontWeight: "bold" }}>Host</span>: Rukesh Shrestha Portfolio</p>
-          <p style={{ margin: "3px 0" }}><span style={{ color: "#1793D1", fontWeight: "bold" }}>Kernel</span>: Linux 6.14.0-arch1-1</p>
-          <p style={{ margin: "3px 0" }}><span style={{ color: "#1793D1", fontWeight: "bold" }}>Uptime</span>: {formatTime(elapsed)}</p>
-          <p style={{ margin: "3px 0" }}><span style={{ color: "#1793D1", fontWeight: "bold" }}>Shell</span>: fish 3.7.1</p>
-          <p style={{ margin: "3px 0" }}><span style={{ color: "#1793D1", fontWeight: "bold" }}>DE</span>: React 18.3 (Client environment)</p>
-          <p style={{ margin: "3px 0" }}><span style={{ color: "#1793D1", fontWeight: "bold" }}>WM</span>: Vite / Bun Dev Server</p>
-          <p style={{ margin: "3px 0" }}><span style={{ color: "#1793D1", fontWeight: "bold" }}>CPU</span>: Web / Flutter Developer</p>
-
-          <div className="intro-buttons" style={{ marginTop: "1.5rem" }}>
+          <p className="ascii-label">stharukesh@arch</p>
+          <p className="ascii-separator">---------------</p>
+          <p className="ascii-row"><span className="ascii-key">OS</span>: Arch Linux x86_64</p>
+          <p className="ascii-row"><span className="ascii-key">Host</span>: Rukesh Shrestha Portfolio</p>
+          <p className="ascii-row"><span className="ascii-key">Kernel</span>: Linux 6.14.0-arch1-1</p>
+          <p className="ascii-row"><span className="ascii-key">Uptime</span>: {formatTime(elapsed)}</p>
+          <p className="ascii-row"><span className="ascii-key">Shell</span>: fish 3.7.1</p>
+          <p className="ascii-row"><span className="ascii-key">DE</span>: React 18.3 (Client environment)</p>
+          <p className="ascii-row"><span className="ascii-key">WM</span>: Vite / Bun Dev Server</p>
+          <p className="ascii-row"><span className="ascii-key">CPU</span>: Web / Flutter Developer</p>
+          <div className="intro-buttons">
             <a href="https://github.com/shrestharukesh1213" className="intro-btn-link" target="_blank" rel="noopener noreferrer">
               <img src={github64} className="intro-icon" alt="github-icon" />
             </a>

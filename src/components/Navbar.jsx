@@ -1,47 +1,58 @@
+import { useEffect, useState } from "react";
+
+const SECTIONS = [
+  { id: "Home", label: "HOME" },
+  { id: "AboutMe", label: "ABOUT ME" },
+  { id: "Skills", label: "SKILLS" },
+  { id: "ContactMe", label: "CONTACT ME" },
+];
+
 function Navbar() {
+  const [active, setActive] = useState("Home");
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    SECTIONS.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollTo = (id) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
   return (
-    <div className="navbar">
+    <nav className="navbar">
       <button
-        className="Home"
-        onClick={() => {
-          document
-            .getElementById("Home")
-            ?.scrollIntoView({ behavior: "smooth" });
-        }}
+        className="nav-brand"
+        onClick={() => scrollTo("Home")}
+        aria-label="Back to top"
       >
-        HOME
+        <span>
+          stharukesh<span className="brand-at">@</span>arch
+        </span>
+        <span className="brand-cursor" />
       </button>
-      <button
-        className="AboutMe"
-        onClick={() => {
-          document
-            .getElementById("AboutMe")
-            ?.scrollIntoView({ behavior: "smooth" });
-        }}
-      >
-        ABOUT ME
-      </button>
-      <button
-        className="Skills"
-        onClick={() => {
-          document
-            .getElementById("Skills")
-            ?.scrollIntoView({ behavior: "smooth" });
-        }}
-      >
-        SKILLS
-      </button>
-      <button
-        className="ContactMe"
-        onClick={() => {
-          document
-            .getElementById("ContactMe")
-            ?.scrollIntoView({ behavior: "smooth" });
-        }}
-      >
-        CONTACT ME
-      </button>
-    </div>
+      <div className="navbar-links">
+        {SECTIONS.map(({ id, label }) => (
+          <button
+            key={id}
+            className={`nav-link${active === id ? " active" : ""}`}
+            onClick={() => scrollTo(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </nav>
   );
 }
 
