@@ -1,44 +1,43 @@
-import TerminalFrame from "./TerminalFrame.jsx";
-import javascript from "../assets/jsmin.png";
+import SectionHeading from "./SectionHeading.jsx";
+import Reveal from "./Reveal.jsx";
 
-function AboutMe() {
+export default function AboutMe() {
   return (
-    <div className="about-me" id="AboutMe">
-      <p className="section-tag">whoami</p>
-      <TerminalFrame path="stharukesh@arch: ~/about">
-        <div className="terminal-prompt">
-          <span className="prompt-host">stharukesh@arch</span>
-          <span className="prompt-dir">~/about</span>
-          <span className="prompt-branch">(main)</span>
-          <span className="prompt-arrow">❯</span>
-          <span className="prompt-cmd">cat</span>
-          <span className="prompt-arg">about_me.txt</span>
-          <span className="terminal-cursor"></span>
-        </div>
-        <div className="about-me-desc">
-          <div className="about-inner-left">
+    <section className="section" id="AboutMe">
+      <div className="wrap">
+        <SectionHeading
+          title="About"
+          intro="I like building interfaces that are easy to understand and maintain."
+        />
+        <div className="split">
+          <Reveal className="prose">
             <p>
-              Aspiring Web and Flutter Developer currently majoring in Computer
-              Science and Information Technology. Very enthusiastic about
-              Programming, New Technologies, and dabbling around with Linux
-              distros in my free time. I have collaborated in a team environment
-              on various projects during my studies which has helped in
-              developing my teamwork and communication skills.
+              I am a Computer Science and Information Technology graduate building
+              cross-platform apps with Flutter. I enjoy programming, learning new
+              technologies, and experimenting with Linux in my free time.
             </p>
             <p>
-              I have a solid foundation in subjects such as Data Structures and
-              Algorithms, Web Design, Database, AI from my coursework. I am very
-              eager for opportunities in this field to gain real world
-              experience and level up my skills.
+              During my studies I worked in teams on coursework and side
+              projects, which helped me build teamwork and communication skills.
+              My foundation includes data structures and algorithms, web design,
+              databases, and AI. Now I am gaining professional experience
+              building real products and levelling up every day.
             </p>
-          </div>
-          <div className="about-inner-right">
-            <img className="image-js" src={javascript} alt="JavaScript" />
-          </div>
+          </Reveal>
+          <ul className="checklist">
+            {[
+              { title: "What I do", text: "Responsive web apps and cross-platform mobile apps." },
+              { title: "How I work", text: "Small steps, readable code, version control, team feedback." },
+              { title: "What next", text: "Growing as a Flutter developer and shipping production apps." },
+            ].map((item, i) => (
+              <Reveal as="li" key={item.title} delay={i * 90}>
+                <strong>{item.title}</strong>
+                <span>{item.text}</span>
+              </Reveal>
+            ))}
+          </ul>
         </div>
-      </TerminalFrame>
-    </div>
+      </div>
+    </section>
   );
 }
-
-export default AboutMe;

@@ -1,59 +1,49 @@
 import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 
-const SECTIONS = [
-  { id: "Home", label: "HOME" },
-  { id: "AboutMe", label: "ABOUT ME" },
-  { id: "Skills", label: "SKILLS" },
-  { id: "ContactMe", label: "CONTACT ME" },
+const LINKS = [
+  { to: "/about", label: "About" },
+  { to: "/skills", label: "Skills" },
+  { to: "/projects", label: "Projects" },
+  { to: "/contact", label: "Contact" },
 ];
 
-function Navbar() {
-  const [active, setActive] = useState("Home");
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    SECTIONS.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollTo = (id) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-
   return (
-    <nav className="navbar">
-      <button
-        className="nav-brand"
-        onClick={() => scrollTo("Home")}
-        aria-label="Back to top"
-      >
-        <span>
-          stharukesh<span className="brand-at">@</span>arch
-        </span>
-        <span className="brand-cursor" />
-      </button>
-      <div className="navbar-links">
-        {SECTIONS.map(({ id, label }) => (
-          <button
-            key={id}
-            className={`nav-link${active === id ? " active" : ""}`}
-            onClick={() => scrollTo(id)}
-          >
-            {label}
+    <header className={`nav${scrolled ? " scrolled" : ""}`}>
+      <div className="nav-inner">
+        <Link className="brand" to="/" onClick={() => setOpen(false)} aria-label="Home">
+          <span className="brand-mark">RS</span>
+          <span className="brand-name">Rukesh Shrestha</span>
+        </Link>
+
+        <nav className={`nav-links ${open ? "open" : ""}`} aria-label="Primary">
+          {LINKS.map((l) => (
+            <NavLink key={l.to} to={l.to} onClick={() => setOpen(false)}>
+              {l.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="nav-actions">
+          <a className="btn btn-primary btn-sm" href="resume.pdf">
+            Download resume
+          </a>
+          <button className="theme-toggle menu-toggle" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>
-        ))}
+        </div>
       </div>
-    </nav>
+    </header>
   );
 }
-
-export default Navbar;

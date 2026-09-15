@@ -1,4 +1,5 @@
-import TerminalFrame from "./TerminalFrame.jsx";
+import { useState } from "react";
+import SectionHeading from "./SectionHeading.jsx";
 import html from "../assets/html.svg";
 import css from "../assets/css.svg";
 import js from "../assets/javascript.svg";
@@ -8,43 +9,87 @@ import git from "../assets/git.svg";
 import github from "../assets/github.svg";
 import firebase from "../assets/firebase.svg";
 
-const SKILLS = [
-  { name: "html5", version: "5.3.0-1", icon: html, alt: "HTML" },
-  { name: "css3", version: "3.0.0-2", icon: css, alt: "CSS" },
-  { name: "javascript", version: "ecma2024-1", icon: js, alt: "JavaScript" },
-  { name: "react", version: "18.3.1-1", icon: react, alt: "React" },
-  { name: "flutter-sdk", version: "3.22.0-1", icon: flutter, alt: "Flutter" },
-  { name: "firebase-tools", version: "13.11.0-1", icon: firebase, alt: "Firebase" },
-  { name: "git", version: "2.45.2-1", icon: git, alt: "Git" },
-  { name: "github-cli", version: "2.50.0-1", icon: github, alt: "GitHub" },
+const GROUPS = [
+  {
+    key: "frontend",
+    title: "Frontend",
+    items: [
+      { name: "HTML", note: "Accessible page structure", icon: html },
+      { name: "CSS", note: "Layouts and responsive styling", icon: css },
+      { name: "JavaScript", note: "Interactive web logic", icon: js },
+      { name: "React", note: "Component-based web apps", icon: react },
+    ],
+  },
+  {
+    key: "mobile",
+    title: "Mobile and backend",
+    badge: "Current focus",
+    items: [
+      { name: "Flutter", note: "Cross-platform mobile apps", icon: flutter, primary: true },
+      { name: "Firebase", note: "Auth, databases, hosting", icon: firebase },
+    ],
+  },
+  {
+    key: "tools",
+    title: "Tools",
+    items: [
+      { name: "Git", note: "Version control", icon: git },
+      { name: "GitHub", note: "Collaboration and reviews", icon: github },
+    ],
+  },
 ];
 
-function Skills() {
+export default function Skills() {
+  const [active, setActive] = useState(1);
+  const group = GROUPS[active];
+
   return (
-    <div className="skills" id="Skills">
-      <p className="section-tag">installed packages</p>
-      <TerminalFrame path="stharukesh@arch: ~/skills">
-        <div className="terminal-prompt">
-          <span className="prompt-host">stharukesh@arch</span>
-          <span className="prompt-dir">~/skills</span>
-          <span className="prompt-branch">(main)</span>
-          <span className="prompt-arrow">❯</span>
-          <span className="prompt-cmd">pacman</span>
-          <span className="prompt-arg">-Qe</span>
-          <span className="terminal-cursor"></span>
-        </div>
-        <div className="skills-list">
-          {SKILLS.map(({ name, version, icon, alt }, i) => (
-            <div className={`logo-${i + 1}`} key={name} style={{ "--i": i }}>
-              <img src={icon} className="skill-icon" alt={alt} />
-              <p className="skill-name">{name}</p>
-              <span className="skill-version">{version}</span>
-            </div>
+    <section className="section" id="Skills">
+      <div className="wrap">
+        <SectionHeading
+          title="Skills"
+          intro="Tools I use most."
+        />
+        <div className="tabs" role="tablist" aria-label="Skill groups">
+          {GROUPS.map((g, i) => (
+            <button
+              key={g.key}
+              role="tab"
+              aria-selected={i === active}
+              aria-controls={`skill-panel-${g.key}`}
+              id={`skill-tab-${g.key}`}
+              className={`tab${i === active ? " active" : ""}`}
+              onClick={() => setActive(i)}
+            >
+              {g.title}
+              <span className="skill-count">{g.items.length}</span>
+            </button>
           ))}
         </div>
-      </TerminalFrame>
-    </div>
+        <div
+          key={group.key}
+          className="tab-panel skill-group featured-group"
+          role="tabpanel"
+          id={`skill-panel-${group.key}`}
+          aria-labelledby={`skill-tab-${group.key}`}
+        >
+          <div className="skill-group-head">
+            <h3>{group.title}</h3>
+            {group.badge ? <span className="group-badge">{group.badge}</span> : null}
+          </div>
+          <ul className="skill-list">
+            {group.items.map((s) => (
+              <li key={s.name} className={s.primary ? "primary" : ""}>
+                <img src={s.icon} alt="" aria-hidden="true" />
+                <span className="skill-text">
+                  <strong>{s.name}</strong>
+                  <small>{s.note}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
   );
 }
-
-export default Skills;
