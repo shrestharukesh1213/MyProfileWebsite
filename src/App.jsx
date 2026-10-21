@@ -1,86 +1,64 @@
-import { useEffect } from "react";
-import { HashRouter, Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
-import AboutMe from "./components/AboutMe.jsx";
-import Skills from "./components/Skills.jsx";
+import Marquee from "./components/Marquee.jsx";
 import Projects from "./components/Projects.jsx";
+import Skills from "./components/Skills.jsx";
+import About from "./components/About.jsx";
+import Journey from "./components/Journey.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
-import Divider from "./components/Divider.jsx";
+import SocialRail from "./components/SocialRail.jsx";
+import { THEME_STORAGE_KEY, getInitialTheme, themeById } from "./theme.js";
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
+export default function App() {
+  const [theme, setTheme] = useState(getInitialTheme);
+  const firstRun = useRef(true);
+
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
-}
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Storage unavailable: theme still applies for this session.
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", themeById(theme).themeColor);
+    if (firstRun.current) {
+      firstRun.current = false;
+      return;
+    }
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    // Ease the brightness change instead of swapping it in one frame.
+    document.documentElement.classList.add("theme-fade");
+    const t = setTimeout(
+      () => document.documentElement.classList.remove("theme-fade"),
+      350
+    );
+    return () => {
+      clearTimeout(t);
+      document.documentElement.classList.remove("theme-fade");
+    };
+  }, [theme]);
 
-function PageTransition({ children }) {
-  const { pathname } = useLocation();
   return (
-    <div key={pathname} className="page-enter">
-      {children}
+    <div className="page">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Navbar theme={theme} onThemeChange={setTheme} />
+      <SocialRail />
+      <main id="main">
+        <Hero />
+        <Marquee />
+        <Projects />
+        <Skills />
+        <About />
+        <Journey />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   );
 }
-
-function NotFound() {
-  return (
-    <section className="section">
-      <div className="wrap">
-        <h2>Page not found</h2>
-        <p className="muted" style={{ marginTop: "0.6rem" }}>That address does not exist here.</p>
-        <div className="hero-ctas">
-          <Link className="btn btn-primary" to="/">Back home</Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function App() {
-  return (
-      <HashRouter>
-        <div className="page">
-          <ScrollToTop />
-          <button
-            className="skip-link"
-            onClick={() => {
-              const main = document.getElementById("main");
-              main?.focus({ preventScroll: true });
-              main?.scrollIntoView();
-            }}
-          >
-            Skip to content
-          </button>
-          <Navbar />
-          <main id="main" tabIndex={-1}>
-            <PageTransition>
-              <Routes>
-                <Route path="/" element={<Hero />} />
-                <Route path="/about" element={<AboutMe />} />
-                <Route path="/skills" element={<Skills />} />
-                <Route
-                  path="/projects"
-                  element={
-                    <>
-                      <Projects />
-                      <Divider variant="curve" />
-                    </>
-                  }
-                />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/home" element={<Navigate to="/" replace />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </PageTransition>
-          </main>
-          <Footer />
-        </div>
-      </HashRouter>
-  );
-}
-
-export default App;

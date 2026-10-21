@@ -4,4 +4,6 @@ dist
 npm-debug.log
 .env
 .DS_Store
-dist/index.html
+.agents
+.claude
+skills-lock.json

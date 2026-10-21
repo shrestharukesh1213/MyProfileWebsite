@@ -1,93 +1,49 @@
-import { useState } from "react";
 import SectionHeading from "./SectionHeading.jsx";
-import html from "../assets/html.svg";
-import css from "../assets/css.svg";
-import js from "../assets/javascript.svg";
-import react from "../assets/react.svg";
-import flutter from "../assets/flutter.svg";
-import git from "../assets/git.svg";
-import github from "../assets/github.svg";
-import firebase from "../assets/firebase.svg";
+import { SKILL_GROUPS } from "../data/site.js";
 
-const GROUPS = [
-  {
-    key: "frontend",
-    title: "Frontend",
-    items: [
-      { name: "HTML", note: "Accessible page structure", icon: html },
-      { name: "CSS", note: "Layouts and responsive styling", icon: css },
-      { name: "JavaScript", note: "Interactive web logic", icon: js },
-      { name: "React", note: "Component-based web apps", icon: react },
-    ],
-  },
-  {
-    key: "mobile",
-    title: "Mobile and backend",
-    badge: "Current focus",
-    items: [
-      { name: "Flutter", note: "Cross-platform mobile apps", icon: flutter, primary: true },
-      { name: "Firebase", note: "Auth, databases, hosting", icon: firebase },
-    ],
-  },
-  {
-    key: "tools",
-    title: "Tools",
-    items: [
-      { name: "Git", note: "Version control", icon: git },
-      { name: "GitHub", note: "Collaboration and reviews", icon: github },
-    ],
-  },
-];
+function SkillIcon({ item }) {
+  if (item.Icon) {
+    const Icon = item.Icon;
+    return <Icon />;
+  }
+  if (item.icon) {
+    return <img src={item.icon} alt="" aria-hidden="true" />;
+  }
+  return (
+    <span className="mono-badge" aria-hidden="true">{item.mono}</span>
+  );
+}
 
 export default function Skills() {
-  const [active, setActive] = useState(1);
-  const group = GROUPS[active];
-
   return (
-    <section className="section" id="Skills">
+    <section className="section section-alt" id="skills">
       <div className="wrap">
         <SectionHeading
-          title="Skills"
-          intro="Tools I use most."
+          title="What I use, and how well."
+          intro="Most of my work is Flutter. I also build React interfaces, and I'm comfortable on both sides of a REST API."
         />
-        <div className="tabs" role="tablist" aria-label="Skill groups">
-          {GROUPS.map((g, i) => (
-            <button
-              key={g.key}
-              role="tab"
-              aria-selected={i === active}
-              aria-controls={`skill-panel-${g.key}`}
-              id={`skill-tab-${g.key}`}
-              className={`tab${i === active ? " active" : ""}`}
-              onClick={() => setActive(i)}
+        <div className="skills-bento">
+          {SKILL_GROUPS.map((group) => (
+            <article
+              key={group.key}
+              className={`skill-card${group.featured ? " skill-featured" : ""}`}
             >
-              {g.title}
-              <span className="skill-count">{g.items.length}</span>
-            </button>
+              <h3>{group.title}</h3>
+              <p className="skill-blurb">{group.blurb}</p>
+              <ul className="skill-rows">
+                {group.items.map((s) => (
+                  <li key={s.name}>
+                    <SkillIcon item={s} />
+                    <span className="skill-text">
+                      <strong>{s.name}</strong>
+                      <small>{s.note}</small>
+                    </span>
+                    <span className="level-pill">{s.level}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
-        </div>
-        <div
-          key={group.key}
-          className="tab-panel skill-group featured-group"
-          role="tabpanel"
-          id={`skill-panel-${group.key}`}
-          aria-labelledby={`skill-tab-${group.key}`}
-        >
-          <div className="skill-group-head">
-            <h3>{group.title}</h3>
-            {group.badge ? <span className="group-badge">{group.badge}</span> : null}
-          </div>
-          <ul className="skill-list">
-            {group.items.map((s) => (
-              <li key={s.name} className={s.primary ? "primary" : ""}>
-                <img src={s.icon} alt="" aria-hidden="true" />
-                <span className="skill-text">
-                  <strong>{s.name}</strong>
-                  <small>{s.note}</small>
-                </span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

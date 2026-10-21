@@ -1,8 +1,6 @@
 import { useState } from "react";
 import SectionHeading from "./SectionHeading.jsx";
-import Reveal from "./Reveal.jsx";
-
-const EMAIL = "shrestha.rukesh13@gmail.com";
+import { EMAIL, SOCIALS } from "../data/site.js";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -18,19 +16,26 @@ export default function Contact() {
   };
 
   return (
-    <section className="section" id="ContactMe">
+    <section className="section" id="contact">
       <div className="wrap">
         <SectionHeading
-          title="Contact"
-          intro="The fastest way to reach me is email. I reply within a day."
+          title="Email is the fastest way to reach me."
+          intro="Tell me about the role or project, and include a timeline if you have one."
         />
         <div className="contact-panel">
-          <div>
-            <h3>Send a message</h3>
-            <p>Tell me about the role or project, and include a timeline if you have one.</p>
+          <div className="contact-main">
+            <a className="contact-email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <div className="hero-ctas">
-              <a className="btn btn-primary" href={`mailto:${EMAIL}`}>Email me</a>
-              <button className="btn" onClick={copy}>{copied ? "Copied" : "Copy email"}</button>
+              <button className="btn" onClick={copy} type="button" aria-live="polite">
+                {copied ? (
+                  <>
+                    Copied
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" /></svg>
+                  </>
+                ) : (
+                  "Copy email"
+                )}
+              </button>
             </div>
             <p className="status-line">
               <span className="ping-wrap" aria-hidden="true" />
@@ -38,15 +43,15 @@ export default function Contact() {
             </p>
           </div>
           <div className="contact-rows">
-            <Reveal as="a" className="contact-row" href={`mailto:${EMAIL}`}>
-              <span><small>Email</small>{EMAIL}</span>
-            </Reveal>
-            <Reveal as="a" className="contact-row" href="https://www.linkedin.com/in/shrestharukesh/" target="_blank" rel="noreferrer" delay={90}>
-              <span><small>LinkedIn</small>Rukesh Shrestha</span>
-            </Reveal>
-            <Reveal as="a" className="contact-row" href="https://github.com/shrestharukesh1213" target="_blank" rel="noreferrer" delay={180}>
-              <span><small>GitHub</small>shrestharukesh1213</span>
-            </Reveal>
+            {SOCIALS.map((s) => (
+              <a className="contact-row" key={s.label} href={s.url} target={s.url.startsWith("mailto") ? undefined : "_blank"} rel="noreferrer">
+                <span>
+                  <small>{s.label}</small>
+                  {s.handle}
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+              </a>
+            ))}
           </div>
         </div>
       </div>

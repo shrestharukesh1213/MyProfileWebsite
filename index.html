@@ -5,31 +5,54 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta
       name="description"
-      content="Rukesh Shrestha - Junior Flutter Developer Portfolio."
+      content="Rukesh Shrestha is a mobile and web developer in Nepal. He works in Flutter at Hello Service and builds React interfaces on the side."
     />
     <meta property="og:title" content="Rukesh Shrestha | Portfolio" />
     <meta
       property="og:description"
-      content="Junior Flutter Developer Portfolio"
+      content="Mobile developer at Hello Service in Nepal. Flutter for production apps, React for the web."
     />
     <meta property="og:type" content="website" />
     <meta name="author" content="Rukesh Shrestha" />
     <meta
       name="keywords"
-      content="Rukesh Shrestha, Flutter Developer, React, Mobile apps, Web apps, Portfolio"
+      content="Rukesh Shrestha, Mobile Developer, React Developer, Mobile apps, Web apps, Portfolio"
     />
-    <link rel="canonical" href="https://shrestharukesh1213.github.io/MyProfileWebsite/" />
-    <meta property="og:url" content="https://shrestharukesh1213.github.io/MyProfileWebsite/" />
+    <link
+      rel="canonical"
+      href="https://shrestharukesh1213.com.np/"
+    />
+    <meta
+      property="og:url"
+      content="https://shrestharukesh1213.com.np/"
+    />
     <meta property="og:site_name" content="Rukesh Shrestha" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Rukesh Shrestha | Portfolio" />
     <meta
       name="twitter:description"
-      content="Junior Flutter Developer Portfolio"
+      content="Mobile developer at Hello Service in Nepal. Flutter for production apps, React for the web."
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0D1513" />
+    <meta name="theme-color" content="#232A2E" />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem("rs-portfolio-theme");
+        if (
+          [
+            "everforest-dark",
+            "everforest-light",
+          ].indexOf(savedTheme) !== -1
+        ) {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+          var savedColor =
+            savedTheme === "everforest-light" ? "#9DA9A0" : "#232A2E";
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) themeMeta.setAttribute("content", savedColor);
+        }
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -37,14 +60,22 @@
       rel="stylesheet"
     />
     <title>Rukesh Shrestha | Portfolio</title>
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Rukesh Shrestha",
-        "url": "https://shrestharukesh1213.github.io/MyProfileWebsite/",
-        "jobTitle": "Flutter Developer",
+        "url": "https://shrestharukesh1213.com.np/",
+        "jobTitle": "Mobile and Web Developer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Hello Service"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Kathford International College"
+        },
         "email": "mailto:shrestha.rukesh13@gmail.com",
         "sameAs": [
           "https://github.com/shrestharukesh1213",
