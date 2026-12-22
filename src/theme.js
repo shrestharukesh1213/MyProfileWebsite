@@ -2,20 +2,20 @@ export const THEME_STORAGE_KEY = "rs-portfolio-theme";
 
 export const THEMES = [
   {
-    id: "everforest-dark",
+    id: "tokyo-night-storm",
     label: "Dark",
-    blurb: "Everforest, deep green and sand",
-    accent: "#a7c080",
-    accent2: "#d3c6aa",
-    themeColor: "#232a2e",
+    blurb: "Tokyo Night Storm, blue and purple",
+    accent: "#7aa2f7",
+    accent2: "#bb9af7",
+    themeColor: "#24283b",
   },
   {
-    id: "everforest-light",
+    id: "tokyo-night-light",
     label: "Light",
-    blurb: "Everforest, sage and slate",
-    accent: "#434f55",
-    accent2: "#232a2e",
-    themeColor: "#9da9a0",
+    blurb: "Tokyo Night, cool slate and blue",
+    accent: "#1f5ec2",
+    accent2: "#6b3dab",
+    themeColor: "#e1e2e7",
   },
 ];
 

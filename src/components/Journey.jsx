@@ -5,10 +5,7 @@ export default function Journey() {
   return (
     <section className="section section-alt" id="journey">
       <div className="wrap journey-wrap">
-        <SectionHeading
-          title="How I got here."
-          intro="B.Sc. CSIT at Kathford, a Flutter internship at Miraai, then a full-time role at Hello Service."
-        />
+        <SectionHeading title="Journey" />
         <ol className="timeline">
           {JOURNEY.map((j) => (
             <li className="timeline-item" key={j.title}>

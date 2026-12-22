@@ -13,15 +13,10 @@ const LINKS = [
 export default function Navbar({ theme, onThemeChange }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [active, setActive] = useState("");
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 8);
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(total > 0 ? Math.min(1, window.scrollY / total) : 0);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -44,14 +39,10 @@ export default function Navbar({ theme, onThemeChange }) {
 
   return (
     <header className={`nav${scrolled ? " scrolled" : ""}`}>
-      <span className="nav-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       <div className="nav-inner">
         <a className="brand" href="#top" onClick={() => setOpen(false)} aria-label="Back to top">
           <span className="brand-mark">RS</span>
-          <span className="brand-name">
-            Rukesh Shrestha
-            <small>Mobile + web</small>
-          </span>
+          <span className="brand-name">Rukesh Shrestha</span>
         </a>
 
         <nav className={`nav-links${open ? " open" : ""}`} aria-label="Primary">

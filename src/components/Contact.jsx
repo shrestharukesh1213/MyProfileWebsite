@@ -18,10 +18,7 @@ export default function Contact() {
   return (
     <section className="section" id="contact">
       <div className="wrap">
-        <SectionHeading
-          title="Email is the fastest way to reach me."
-          intro="Tell me about the role or project, and include a timeline if you have one."
-        />
+        <SectionHeading title="Contact" />
         <div className="contact-panel">
           <div className="contact-main">
             <a className="contact-email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -37,10 +34,6 @@ export default function Contact() {
                 )}
               </button>
             </div>
-            <p className="status-line">
-              <span className="ping-wrap" aria-hidden="true" />
-              Typically replies within a day
-            </p>
           </div>
           <div className="contact-rows">
             {SOCIALS.map((s) => (

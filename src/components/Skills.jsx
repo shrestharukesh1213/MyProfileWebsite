@@ -18,18 +18,11 @@ export default function Skills() {
   return (
     <section className="section section-alt" id="skills">
       <div className="wrap">
-        <SectionHeading
-          title="What I use, and how well."
-          intro="Most of my work is Flutter. I also build React interfaces, and I'm comfortable on both sides of a REST API."
-        />
+        <SectionHeading title="Skills" />
         <div className="skills-bento">
           {SKILL_GROUPS.map((group) => (
-            <article
-              key={group.key}
-              className={`skill-card${group.featured ? " skill-featured" : ""}`}
-            >
+            <article key={group.key} className="skill-card">
               <h3>{group.title}</h3>
-              <p className="skill-blurb">{group.blurb}</p>
               <ul className="skill-rows">
                 {group.items.map((s) => (
                   <li key={s.name}>
@@ -38,7 +31,6 @@ export default function Skills() {
                       <strong>{s.name}</strong>
                       <small>{s.note}</small>
                     </span>
-                    <span className="level-pill">{s.level}</span>
                   </li>
                 ))}
               </ul>

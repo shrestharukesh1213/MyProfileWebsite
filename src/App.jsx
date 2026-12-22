@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
-import Marquee from "./components/Marquee.jsx";
 import Projects from "./components/Projects.jsx";
 import Skills from "./components/Skills.jsx";
 import About from "./components/About.jsx";
 import Journey from "./components/Journey.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
-import SocialRail from "./components/SocialRail.jsx";
 import { THEME_STORAGE_KEY, getInitialTheme, themeById } from "./theme.js";
 
 export default function App() {
@@ -30,7 +28,6 @@ export default function App() {
     }
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
-    // Ease the brightness change instead of swapping it in one frame.
     document.documentElement.classList.add("theme-fade");
     const t = setTimeout(
       () => document.documentElement.classList.remove("theme-fade"),
@@ -48,10 +45,8 @@ export default function App() {
         Skip to content
       </a>
       <Navbar theme={theme} onThemeChange={setTheme} />
-      <SocialRail />
       <main id="main">
         <Hero />
-        <Marquee />
         <Projects />
         <Skills />
         <About />
